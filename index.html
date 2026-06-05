@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Pengaduan SPMB Sulsel</title>
+  <meta name="description" content="Portal resmi pengaduan Sistem Penerimaan Murid Baru Provinsi Sulawesi Selatan. Laporkan kendala Anda dengan aman dan transparan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2563eb;
+      --primary-dark: #0f172a;
+      --accent: #f59e0b;
+      --accent-light: #fbbf24;
+      --bg: #f0f4f8;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+      --shadow-glow: 0 0 30px rgba(37,99,235,0.15);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== KEYFRAME ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(37,99,235,0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animate-up { animation: fadeInUp 0.8s ease-out both; }
+    .animate-left { animation: fadeInLeft 0.8s ease-out both; }
+    .animate-right { animation: fadeInRight 0.8s ease-out both; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+    .delay-5 { animation-delay: 0.75s; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      padding: 0.6rem 2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .navbar-brand {
+      font-weight: 800; font-size: 1.1rem; color: var(--primary);
+      text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .navbar-brand .icon { font-size: 1.5rem; }
+    .navbar-links { display: flex; gap: 1.5rem; align-items: center; }
+    .navbar-links a {
+      text-decoration: none; color: var(--text-muted); font-weight: 600;
+      font-size: 0.9rem; transition: color 0.2s;
+    }
+    .navbar-links a:hover { color: var(--primary-light); }
+
+    /* ===== BANNER (sebagai gambar di atas) ===== */
+    .banner-wrapper {
+      margin-top: 64px; /* offset navbar */
+      width: 100%;
+      max-height: 340px;
+      overflow: hidden;
+      position: relative;
+    }
+    .banner-wrapper img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .banner-wrapper:hover img {
+      transform: scale(1.03);
+    }
+    .banner-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(transparent, var(--bg));
+      pointer-events: none;
+    }
+
+    /* ===== HERO SECTION (di bawah banner) ===== */
+    .hero {
+      text-align: center;
+      padding: 3rem 2rem 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      color: var(--primary-light);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary-light), #7c3aed, var(--primary-light));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+    .hero .lead {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 620px; margin: 0 auto 2rem;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 12px; border: none;
+      font-weight: 700; font-size: 1rem;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-light), #3b82f6);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+      animation: pulse 2.5s infinite;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(37,99,235,0.4);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: var(--primary-light);
+      transform: translateY(-3px);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #f97316);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 16px rgba(245,158,11,0.3);
+    }
+    .btn-accent:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(245,158,11,0.4);
+    }
+    .btn-outline-white {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.5);
+      transform: translateY(-3px);
+    }
+
+    /* ===== SECTION LAYOUT ===== */
+    .section {
+      padding: 4.5rem 2rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .section-header {
+      text-align: center; margin-bottom: 3rem;
+    }
+    .section-header .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      color: var(--primary-light);
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .section-header h2 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--primary-dark);
+      margin-bottom: 0.6rem;
+    }
+    .section-header p {
+      color: var(--text-muted); font-size: 1.05rem; max-width: 580px; margin: 0 auto;
+    }
+
+    /* ===== INFO CARDS ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .info-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative; overflow: hidden;
+    }
+    .info-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border-color: rgba(37,99,235,0.2);
+    }
+    .info-card:hover::before { transform: scaleX(1); }
+    .info-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+    .info-card:hover .info-icon { transform: scale(1.1) rotate(-5deg); }
+    .info-icon.blue { background: #dbeafe; }
+    .info-icon.amber { background: #fef3c7; }
+    .info-icon.green { background: #d1fae5; }
+    .info-icon.red { background: #fee2e2; }
+    .info-card h3 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary-dark);
+    }
+    .info-card p {
+      color: var(--text-muted); font-size: 0.93rem; line-height: 1.7;
+    }
+
+    /* ===== ALUR / STEPS SECTION ===== */
+    .steps-section {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      padding: 5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .steps-section::before {
+      content: '';
+      position: absolute; top: -40%; right: -15%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .steps-section .section-header h2 { color: #fff; }
+    .steps-section .section-header p { color: rgba(255,255,255,0.7); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 1000px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .step-card {
+      text-align: center; color: #fff; padding: 2rem 1.5rem;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .step-card:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-6px);
+    }
+    .step-number {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #f97316);
+      color: var(--primary-dark);
+      font-weight: 800; font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .step-card h3 {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .step-card p {
+      font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.6;
+    }
+
+    /* ===== FAQ / TANYA JAWAB ===== */
+    .faq-list {
+      max-width: 750px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    .faq-item:hover {
+      box-shadow: var(--shadow-md);
+    }
+    .faq-question {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      font-weight: 700; font-size: 1rem;
+      color: var(--primary-dark);
+      user-select: none;
+      transition: background 0.2s;
+    }
+    .faq-question:hover {
+      background: #f8fafc;
+    }
+    .faq-question .icon-toggle {
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+      color: var(--primary-light);
+    }
+    .faq-item.open .faq-question .icon-toggle {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      padding: 5rem 2rem; text-align: center;
+    }
+    .cta-card {
+      max-width: 720px; margin: 0 auto;
+      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+      border-radius: 24px;
+      padding: 3.5rem 2.5rem;
+      color: #fff;
+      position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(37,99,235,0.25);
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute; top: -50%; right: -30%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,158,11,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+    .cta-card h2 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .cta-card p {
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      position: relative;
+    }
+    .cta-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center; padding: 2rem;
+      color: var(--text-muted); font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .navbar-links { display: none; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero .lead { font-size: 1rem; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 320px; justify-content: center; }
+      .section { padding: 3rem 1.2rem; }
+      .info-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .cta-card { padding: 2.5rem 1.5rem; }
+      .banner-wrapper { max-height: 200px; }
+      .banner-wrapper img { height: 200px; }
+    }
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .hero-badge { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="navbar-brand">
+      <span class="icon">🏛️</span> SPMB Sulsel
+    </a>
+    <div class="navbar-links">
+      <a href="#informasi">Informasi</a>
+      <a href="#alur">Alur Pengaduan</a>
+      <a href="#faq">FAQ</a>
+      <a href="pelapor.html" class="btn btn-primary" style="padding:0.5rem 1.2rem; font-size:0.85rem;">Laporkan Sekarang</a>
+    </div>
+  </nav>
+
+  <!-- BANNER IMAGE (di atas halaman) -->
+  <div class="banner-wrapper">
+    <img src="assets/images/banner.jpeg" alt="Banner Pengaduan SPMB Sulawesi Selatan">
+    <div class="banner-overlay"></div>
+  </div>
+
+  <!-- HERO TEXT -->
+  <section class="hero">
+    <div class="hero-badge animate-up">🏫 Dinas Pendidikan Prov. Sulawesi Selatan</div>
+    <h1 class="animate-up delay-1">Portal Pengaduan<br><span>SPMB Sulsel</span></h1>
+    <p class="lead animate-up delay-2">Sampaikan keluhan, kendala, atau aspirasi Anda terkait proses Seleksi Penerimaan Murid Baru secara aman, transparan, dan real‑time.</p>
+    <div class="hero-actions animate-up delay-3">
+      <a href="pelapor.html" class="btn btn-primary">📝 Ajukan Pengaduan</a>
+      <a href="#informasi" class="btn btn-secondary">Pelajari Lebih Lanjut ↓</a>
+    </div>
+  </section>
+
+  <!-- INFORMASI PENTING -->
+  <section class="section" id="informasi">
+    <div class="section-header">
+      <div class="badge">Informasi Penting</div>
+      <h2>Tentang Portal Pengaduan SPMB</h2>
+      <p>Hal-hal yang perlu Anda ketahui sebelum menyampaikan pengaduan.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card animate-up delay-1">
+        <div class="info-icon blue">📋</div>
+        <h3>Apa Itu Portal Pengaduan SPMB?</h3>
+        <p>Portal ini merupakan layanan resmi yang disediakan oleh Dinas Pendidikan Provinsi Sulawesi Selatan untuk menampung dan menindaklanjuti segala bentuk pengaduan, keluhan, dan aspirasi masyarakat terkait proses Seleksi Penerimaan Murid Baru (SPMB).</p>
+      </div>
+      <div class="info-card animate-up delay-2">
+        <div class="info-icon amber">⚖️</div>
+        <h3>Dasar Hukum</h3>
+        <p>Pengaduan dikelola berdasarkan Permendikbud dan regulasi Pemerintah Provinsi Sulawesi Selatan tentang penyelenggaraan PPDB/SPMB yang transparan, akuntabel, dan berkeadilan bagi seluruh calon peserta didik.</p>
+      </div>
+      <div class="info-card animate-up delay-3">
+        <div class="info-icon green">🔒</div>
+        <h3>Keamanan & Kerahasiaan Data</h3>
+        <p>Seluruh data pelapor dilindungi dengan sistem autentikasi JWT dan enkripsi. Identitas pelapor dapat dirahasiakan melalui opsi pelaporan anonim. Hanya petugas berwenang yang dapat mengakses detail pengaduan.</p>
+      </div>
+      <div class="info-card animate-up delay-4">
+        <div class="info-icon red">⏰</div>
+        <h3>Kategori Pengaduan</h3>
+        <p>Anda dapat melaporkan masalah terkait: penerimaan data, proses seleksi, pengumuman hasil, daftar ulang, kendala teknis sistem, serta permasalahan lainnya yang berkaitan dengan SPMB di seluruh kabupaten/kota di Sulawesi Selatan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUR PENGADUAN -->
+  <section class="steps-section" id="alur">
+    <div class="section-header">
+      <div class="badge" style="background:rgba(255,255,255,0.15); color:var(--accent-light);">Panduan</div>
+      <h2>Alur Pengaduan</h2>
+      <p>Empat langkah mudah untuk menyampaikan dan melacak pengaduan Anda.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card animate-up delay-1">
+        <div class="step-number">1</div>
+        <h3>Isi Formulir</h3>
+        <p>Lengkapi data diri, pilih kategori, dan jelaskan detail permasalahan Anda beserta bukti pendukung.</p>
+      </div>
+      <div class="step-card animate-up delay-2">
+        <div class="step-number">2</div>
+        <h3>Terima Nomor Tiket</h3>
+        <p>Setelah mengirim pengaduan, Anda akan menerima nomor tiket unik untuk melacak progres pengaduan.</p>
+      </div>
+      <div class="step-card animate-up delay-3">
+        <div class="step-number">3</div>
+        <h3>Verifikasi & Proses</h3>
+        <p>Tim admin akan memverifikasi data Anda dan menindaklanjuti pengaduan secara real‑time.</p>
+      </div>
+      <div class="step-card animate-up delay-4">
+        <div class="step-number">4</div>
+        <h3>Tanggapan Resmi</h3>
+        <p>Anda akan menerima tanggapan resmi dari admin beserta status penyelesaian pengaduan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <div class="badge">Bantuan</div>
+      <h2>Pertanyaan yang Sering Diajukan</h2>
+      <p>Temukan jawaban atas pertanyaan umum seputar pengaduan SPMB.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Apakah saya bisa melapor secara anonim?</span>
+          <span class="icon-toggle">+</span>
+        </div>
+        <div class="faq-answer">Ya, saat mengisi formulir pengaduan terdapat opsi untuk mengajukan laporan secara anonim. Identitas Anda tidak akan ditampilkan kepada pihak manapun.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Bagaimana cara melacak status pengaduan saya?</span>
+          <span class="icon-toggle">+</span>
+        </div>
+        <div class="faq-answer">Gunakan nomor tiket atau NISN Anda pada fitur "Lacak Pengaduan" di halaman pelapor. Status akan diperbarui secara real-time setiap kali ada perkembangan dari tim admin.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Berapa lama pengaduan saya akan ditanggapi?</span>
+          <span class="icon-toggle">+</span>
+        </div>
+        <div class="faq-answer">Tim admin akan memverifikasi dan menindaklanjuti pengaduan Anda dalam waktu maksimal 3×24 jam kerja setelah pengaduan diterima oleh sistem.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Jenis bukti apa yang bisa saya lampirkan?</span>
+          <span class="icon-toggle">+</span>
+        </div>
+        <div class="faq-answer">Anda dapat melampirkan gambar berformat PNG, JPEG, atau WebP dengan ukuran maksimal 1 MB sebagai bukti pendukung pengaduan Anda.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Apakah data saya aman di portal ini?</span>
+          <span class="icon-toggle">+</span>
+        </div>
+        <div class="faq-answer">Sangat aman. Kami menggunakan autentikasi JWT dan enkripsi data. Hanya admin yang sudah terverifikasi yang dapat mengakses detail pengaduan. Data tidak dapat diakses oleh publik.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-card animate-up">
+      <h2>Siap Menyampaikan Pengaduan?</h2>
+      <p>Proses cepat, aman, dan transparan. Setiap pengaduan akan ditindaklanjuti oleh tim kami.</p>
+      <div class="cta-actions">
+        <a href="pelapor.html" class="btn btn-accent">📝 Mulai Melapor</a>
+        <a href="pelapor.html" class="btn btn-outline-white">🔍 Lacak Pengaduan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 Dinas Pendidikan Provinsi Sulawesi Selatan &mdash; Portal Pengaduan SPMB. Semua hak cipta dilindungi.</p>
+  </footer>
+
+  <script>
+    // ===== Navbar scroll effect =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ===== Scroll reveal (IntersectionObserver) =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+          entry.target.style.opacity = '1';
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.animate-up, .animate-left, .animate-right').forEach(el => {
+      el.style.opacity = '0';
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+
+    // Make hero content always visible immediately
+    document.querySelectorAll('.hero .animate-up').forEach(el => {
+      el.style.opacity = '1';
+      el.style.animationPlayState = 'running';
+    });
+
+    // ===== FAQ toggle =====
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        // Close others
+        document.querySelectorAll('.faq-item').forEach(other => {
+          if (other !== item) other.classList.remove('open');
+        });
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

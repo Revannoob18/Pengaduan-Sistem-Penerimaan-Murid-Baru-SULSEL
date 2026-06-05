@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Desk | Portal Pengaduan SPMB Sulsel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style-modern.css">
+</head>
+<body>
+  <main class="app-shell">
+    <img src="assets/images/banner.jpeg" alt="Banner Pengaduan SPMB Sulsel" class="page-banner">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Layanan Internal</p>
+        <h1>Admin Desk Pengaduan SPMB</h1>
+        <p class="lead-small">Pantau dan tindak lanjuti pengaduan masuk secara real-time.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="index.html">Kembali ke Beranda</a>
+        <a class="btn btn-ghost" href="pelapor.html">Buka Halaman Pelapor</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-body inline-auth">
+        <div class="field field-grow"><label for="adminPassword">Password Admin</label><input type="password" id="adminPassword" placeholder="Masukkan password admin"></div>
+        <button class="btn btn-primary" type="button" id="btnAdminLogin">Masuk Admin</button>
+        <button class="btn btn-secondary" type="button" id="btnAdminLogout">Keluar</button>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="statsPanel" style="display: none;">
+      <article class="stat-card"><p>Total Pengaduan</p><strong id="sTotal">0</strong></article>
+      <article class="stat-card pending"><p>Menunggu Verifikasi</p><strong id="sPending">0</strong></article>
+      <article class="stat-card processing"><p>Diproses</p><strong id="sProcessing">0</strong></article>
+      <article class="stat-card done"><p>Selesai / Ditolak</p><strong id="sDone">0</strong></article>
+    </section>
+
+    <section class="card" id="adminPanel" style="display: none;">
+      <div class="card-head"><h2>Daftar Pengaduan (Real-time)</h2></div>
+      <div class="card-body">
+        <div class="grid-3">
+          <div class="field"><label for="fStatus">Filter Status</label><select id="fStatus"><option value="">Semua</option><option>Baru</option><option>Diproses</option><option>Selesai</option><option>Ditolak</option></select></div>
+          <div class="field"><label for="fDistrict">Filter Kabupaten/Kota</label><input id="fDistrict" type="text" placeholder="Contoh: Makassar"></div>
+          <div class="field"><label for="fCategory">Filter Kategori</label><input id="fCategory" type="text" placeholder="Contoh: Proses Seleksi"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiket</th>
+                <th>Pelapor</th>
+                <th>Kategori</th>
+                <th>Status</th>
+                <th>Urgensi</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminRows">
+              <tr><td colspan="7" class="empty-cell">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="statusDialog" class="dialog">
+    <form method="dialog" class="dialog-card" id="statusForm" style="max-width: 600px; width: 100%;">
+      <h3>Detail & Update Status</h3>
+      <div id="dComplaintDetail" style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; max-height: 400px; overflow-y: auto; text-align: left;"></div>
+      <input type="hidden" id="dTicket">
+      <div class="field"><label for="dStatus">Status</label><select id="dStatus"><option>Baru</option><option>Diproses</option><option>Selesai</option><option>Ditolak</option></select></div>
+      <div class="field"><label for="dResponse">Tanggapan</label><textarea id="dResponse"></textarea></div>
+      <div class="actions-row">
+        <button class="btn btn-primary" id="btnSaveStatus" value="default">Simpan</button>
+        <button class="btn btn-secondary" value="cancel">Batal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toastStack" class="toast-stack"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

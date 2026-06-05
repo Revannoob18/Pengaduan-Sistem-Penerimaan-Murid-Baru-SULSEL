@@ -1,0 +1,16 @@
+{
+  "name": "pengaduan-spmb-sulsel-backend",
+  "version": "1.0.0",
+  "description": "Backend untuk Pengaduan SPMB dengan MySQL dan Socket.io",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.9.7",
+    "socket.io": "^4.7.5"
+  }
+}

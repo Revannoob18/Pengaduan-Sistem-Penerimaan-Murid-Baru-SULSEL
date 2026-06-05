@@ -1,0 +1,366 @@
+/* style-modern.css – Tema Terang Modern dengan Glassmorphism */
+
+/* ------------------------------------------------------------------
+   Global Design Tokens (tidak diubah, hanya referensi)
+   ------------------------------------------------------------------ */
+:root {
+  --bg-a: #e6f2ff;
+  --bg-b: #dbe9f7;
+  --surface: #ffffff;
+  --surface-soft: #f8fbfd;
+  --text: #1f2937;
+  --muted: #667085;
+  --line: #d7e2ed;
+  --primary: #0f4d75;
+  --primary-strong: #0a3654;
+  --accent: #cb6f10;
+  --success: #177648;
+  --danger: #b42318;
+  --info: #1d4ed8;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 8px 20px rgba(16, 64, 96, 0.06);
+  --shadow-md: 0 12px 30px rgba(10, 50, 77, 0.12);
+  --transition: all 0.2s ease-in-out;
+}
+
+/* ------------------------------------------------------------------
+   Reset & Base Styles
+   ------------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  background: linear-gradient(160deg, var(--bg-a), var(--bg-b));
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ------------------------------------------------------------------
+   Glassmorphism Utility Classes
+   ------------------------------------------------------------------ */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ------------------------------------------------------------------
+   Layout Containers
+   ------------------------------------------------------------------ */
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.page-banner {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.5rem;
+}
+
+/* ------------------------------------------------------------------
+   Header & Hero
+   ------------------------------------------------------------------ */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.app-header .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.app-header h1 {
+  font-family: "Merriweather", serif;
+  font-size: clamp(1.8rem,5vw,2.6rem);
+  color: #ffffff;
+}
+
+.landing-hero {
+  position: relative;
+  padding: clamp(2rem,5vw,4rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(140deg, #0f4d75 0%, #0f5e88 55%, #196d95 100%);
+  color: #f6fbff;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.landing-hero::before,
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.6;
+  z-index: -1;
+}
+
+.landing-hero::before {
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.2);
+  top: -80px;
+  left: -80px;
+}
+
+.landing-hero::after {
+  width: 260px;
+  height: 260px;
+  background: rgba(203,111,16,0.3);
+  bottom: -80px;
+  right: -80px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), var(--primary-strong));
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(15,77,117,0.2);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.7);
+  color: var(--primary);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.9);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.card {
+  background: var(--surface-soft);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.card-head h2 {
+  font-family: "Merriweather", serif;
+  font-size: 1.6rem;
+  color: var(--primary-strong);
+  margin-bottom: 0.5rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.6);
+  transition: var(--transition);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+thead th {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+tbody td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge.new { background: var(--accent); color: #fff; }
+.badge.processing { background: var(--info); color: #fff; }
+.badge.done { background: var(--success); color: #fff; }
+.badge.rejected { background: var(--danger); color: #fff; }
+
+.toast-stack {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 9999;
+}
+
+.toast {
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.3s ease-out;
+}
+
+.toast button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ------------------------------------------------------------------
+   Responsive Breakpoints
+   ------------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .app-header { flex-direction: column; align-items: flex-start; }
+  .landing-actions { flex-direction: column; gap: 0.8rem; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* -------------------------------------------------------------- */
+/* Animations & Interactive Effects */
+/* -------------------------------------------------------------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* Apply fade-in to major sections */
+.app-header, .landing-hero, .card, .stats-grid, .admin-table {
+  animation: fadeIn 0.6s ease-out both;
+}
+
+/* Hover lift for cards and buttons */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover, .btn-secondary:hover, .btn-ghost:hover {
+  transform: translateY(-2px);
+}
+
+/* Pulse effect for important icons/buttons */
+.btn-primary, .btn-secondary, .btn-ghost {
+  animation: pulse 3s infinite;
+}
+
+/* Image zoom on hover */
+#photoPreview {
+  transition: transform 0.3s ease;
+}
+#photoPreview:hover {
+  transform: scale(1.05);
+}
+
+/* Background gradient overlays for sections */
+section.card {
+  background: linear-gradient(135deg, var(--bg-card), rgba(255,255,255,0.6));
+}
+
+/* Responsive tweaks for tiny screens */
+@media (max-width: 480px) {
+  .app-header { flex-direction: column; align-items: flex-start; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+}
