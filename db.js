@@ -1,6 +1,17 @@
 const mysql = require('mysql2/promise');
 
 // ==========================================
+// DEBUG: Tampilkan environment variables
+// =========================================
+console.log('=== DATABASE DEBUG ===');
+console.log('DATABASE_URL:', process.env.DATABASE_URL ? '✅ ADA (value: ' + process.env.DATABASE_URL.substring(0, 40) + '...)' : '❌ TIDAK ADA');
+console.log('MYSQL_URL:', process.env.MYSQL_URL ? '✅ ADA' : '❌ TIDAK ADA');
+console.log('MYSQL_HOST:', process.env.MYSQL_HOST || '❌ TIDAK ADA');
+console.log('MYSQL_USER:', process.env.MYSQL_USER || '❌ TIDAK ADA');
+console.log('PORT:', process.env.PORT || '❌ TIDAK ADA');
+console.log('========================');
+
+// ==========================================
 // KONFIGURASI DATABASE
 // ==========================================
 // Prioritas:
